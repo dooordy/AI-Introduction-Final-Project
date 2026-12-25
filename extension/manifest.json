@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 影片筆記",
+  "version": "2.2.1",
+  "description": "YouTube transcript summaries and follow-up in Brave.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "YouTube 影片筆記",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs4gxvJqJ8p17auPAkBT3rMA9XUl6n5SAGFrNMkZcErAwOFdnribABNAAjX/Kmt2tGOJpPOjvTQQK15QqwXU7DVlkyRSud1pjKxpoqT/TI8GIfAC35o4+A9GkSuEJYWKIZ0LkZjVddXVFDug/BBrcFm0mBdq77j+a+gUARKcqDkqp9TRe7IZXOfLZRZrGQ5afnUGyu+dnVn+JrKyQaQODeYxtBQ+DBKyAbaT0aeitUYmrixRorWqi/CVviX2zWs3qBoMLlzWovnpVRH6f9JyztpK4Q27jjspMmXPlkaZwJHGo6PfRz7eUaZ+WoohxymJSYN08hRkZlDYIVPxctf1UbQIDAQAB",
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  }
+}

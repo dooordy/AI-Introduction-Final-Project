@@ -1,0 +1,129 @@
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>影片庫</title>
+  <link rel="stylesheet" href="chat.css">
+  <script type="module" src="chat.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-content">
+      <button type="button" id="home"><img src="icons/icon-48.png" width="34" height="34" alt="">影片庫</button>
+    </div>
+  </header>
+  <main>
+    <p id="status" role="status" hidden></p>
+    <div id="library-progress">
+      <section id="processing" hidden aria-labelledby="processing-title">
+        <div class="processing-heading">
+          <span class="processing-spinner" aria-hidden="true"></span>
+          <div>
+            <h2 id="processing-title" role="status"></h2>
+            <p>影片整理可能需要幾分鐘，完成後會自動顯示。</p>
+          </div>
+          <span id="elapsed" aria-live="off" hidden></span>
+        </div>
+        <div class="processing-bar" aria-hidden="true"></div>
+      </section>
+    </div>
+    <section id="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <h1 id="library-title">影片筆記</h1>
+        <label for="filter">搜尋標題</label>
+        <input id="filter" type="search" placeholder="輸入影片標題">
+      </div>
+      <p id="empty" hidden>在 YouTube 影片點「產生摘要」，筆記就會出現在這裡。</p>
+      <p id="no-match" hidden>找不到符合的影片。</p>
+      <ul id="videos" aria-label="影片筆記清單"></ul>
+    </section>
+    <section id="detail" hidden aria-labelledby="video-title">
+      <header class="detail-heading">
+        <div class="note-toolbar">
+          <button type="button" id="back">← 返回影片庫</button>
+          <button type="button" id="delete-note" hidden>刪除筆記</button>
+        </div>
+        <h1 id="video-title" tabindex="-1"></h1>
+        <dl id="dates" class="metadata"></dl>
+        <a id="original" target="_blank" rel="noopener noreferrer" hidden>觀看原片 ↗</a>
+      </header>
+      <nav id="note-outline" class="paper" aria-label="影片目錄" hidden>
+        <details open>
+          <summary>目錄</summary>
+          <ul id="outline-items"></ul>
+        </details>
+      </nav>
+      <div class="note-content">
+        <div id="note-progress"></div>
+        <article id="summary" class="paper prose" aria-label="影片摘要"></article>
+        <section id="discussion" aria-labelledby="discussion-title">
+          <h2 id="discussion-title">追問紀錄</h2>
+          <div id="questions"></div>
+        </section>
+      </div>
+      <aside id="composer" class="paper" aria-label="影片小考與提問" hidden>
+        <button type="button" id="open-quiz" hidden>影片小考</button>
+        <form id="ask">
+          <label for="question">向這部影片提問</label>
+          <div id="quote-preview" hidden>
+            <blockquote id="quote-text"></blockquote>
+            <button type="button" id="remove-quote" aria-label="移除引用">移除引用</button>
+          </div>
+          <textarea id="question" rows="2" maxlength="5000" required placeholder="你想進一步了解什麼？"></textarea>
+          <div class="ask-actions">
+            <button type="button" id="use-selection" disabled>引用選取文字</button>
+            <button type="submit" id="send">送出</button>
+          </div>
+        </form>
+        <a id="latest-answer" href="#discussion" hidden>查看追問紀錄 ↓</a>
+      </aside>
+    </section>
+    <button type="button" id="quote-selection" hidden>引用提問</button>
+    <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-details">
+      <h2 id="delete-title">刪除這份影片筆記？</h2>
+      <p id="delete-name"></p>
+      <p id="delete-details">摘要、追問和小考紀錄會一起從影片庫移除。</p>
+      <p id="delete-error" role="alert" hidden></p>
+      <div class="delete-actions">
+        <button type="button" id="cancel-delete" autofocus>取消</button>
+        <button type="button" id="confirm-delete">刪除筆記</button>
+      </div>
+    </dialog>
+    <dialog id="quiz" aria-labelledby="quiz-title">
+      <header class="quiz-header">
+        <div>
+          <h2 id="quiz-title">影片小考</h2>
+          <p id="quiz-video"></p>
+        </div>
+        <button type="button" id="close-quiz">關閉</button>
+      </header>
+      <div class="quiz-controls">
+        <label>題數
+          <select id="quiz-count"><option value="5">5 題</option><option value="10">10 題</option><option value="15">15 題</option></select>
+        </label>
+        <button type="button" id="generate-quiz">產生試題</button>
+        <label id="quiz-round-control" hidden>歷次試題
+          <select id="quiz-round"></select>
+        </label>
+      </div>
+      <p id="quiz-status" role="status" hidden></p>
+      <form id="quiz-form" hidden>
+        <div id="quiz-questions"></div>
+        <footer class="quiz-footer">
+          <div class="quiz-navigation">
+            <button type="button" id="previous-question">上一題</button>
+            <button type="button" id="next-question">下一題</button>
+          </div>
+          <div class="quiz-submit">
+            <span id="quiz-answered" aria-live="polite"></span>
+            <button type="submit" id="grade-quiz">交卷</button>
+          </div>
+        </footer>
+      </form>
+      <section id="quiz-review" hidden aria-labelledby="quiz-result"></section>
+    </dialog>
+  </main>
+</body>
+</html>

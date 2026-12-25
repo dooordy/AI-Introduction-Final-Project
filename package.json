@@ -1,0 +1,11 @@
+{
+  "name": "youtube-study-brave",
+  "version": "2.2.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

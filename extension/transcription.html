@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>語音轉錄 · YouTube 影片筆記</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="transcription.css">
+  <script type="module" src="transcription-page.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>本機語音轉錄</h1><p id="title"></p></header>
+    <section class="video" aria-labelledby="status">
+      <div class="phase">
+        <span id="indicator" aria-hidden="true" hidden></span>
+        <h2 id="status" role="status">讀取轉錄狀態…</h2>
+      </div>
+      <p id="range" hidden></p>
+      <p id="detail"></p>
+    </section>
+    <div class="actions">
+      <button type="button" id="stop" class="primary" hidden>停止擷取並轉錄</button>
+      <button type="button" id="summarize" class="primary" hidden>產生摘要</button>
+      <button type="button" id="video" hidden>回到影片</button>
+      <button type="button" id="cancel" hidden>取消</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

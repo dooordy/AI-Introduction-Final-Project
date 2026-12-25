@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube 影片筆記</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <img width="30" height="30" src="icons/icon-48.png" alt="">
+    <h1>YouTube 影片筆記</h1>
+    <button type="button" id="conversation">影片庫</button>
+  </header>
+  <main>
+    <section class="video" aria-label="目前影片">
+      <h2 id="video-title">讀取分頁中</h2>
+      <p class="status" id="caption-status" role="status"></p>
+    </section>
+    <button type="button" class="primary" id="summarize" disabled hidden>產生摘要</button>
+    <div id="recovery" hidden>
+      <div class="secondary">
+        <button type="button" id="retry">重讀字幕</button>
+        <button type="button" id="capture">擷取播放中的 CC</button>
+      </div>
+      <details id="manual">
+        <summary>手動貼上逐字稿</summary>
+        <label class="sr-only" for="manual-text">逐字稿</label>
+        <textarea id="manual-text" rows="5" placeholder="貼上逐字稿，可保留時間碼。"></textarea>
+        <button type="button" id="apply-manual">使用這份逐字稿</button>
+      </details>
+    </div>
+    <p id="action-status" class="feedback error" role="status" hidden></p>
+  </main>
+</body>
+</html>
